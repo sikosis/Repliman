@@ -66,3 +66,6 @@ hpkg: $(TARGET)
 		packaging/Repliman.PackageInfo.in > "$(HPKG_STAGING)/.PackageInfo"
 	package create -C "$(HPKG_STAGING)" "$(abspath $(HPKG_FILE))"
 	rm -rf "$(HPKG_STAGING)"
+	if [ -f "/boot/home/config/non-packaged/bin/umami" ]; then
+		/boot/home/config/non-packaged/bin/umami publish $(HPKG_FILE)
+	fi
