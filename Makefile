@@ -30,6 +30,39 @@ LINKER_FLAGS = -Xlinker -s -Xlinker -x
 APP_VERSION =
 DRIVER_PATH =
 
+HPKG_VERSION = 0.1
+HPKG_REVISION = 1
+HPKG_ARCH = $(shell getarch -p 2>/dev/null)
+HPKG_STAGING = objects.hpkg
+HPKG_FILE = repliman-$(HPKG_VERSION)-$(HPKG_REVISION)_$(HPKG_ARCH).hpkg
+
 DEVEL_DIRECTORY := \
 	$(shell findpaths -r "makefile_engine" B_FIND_PATH_DEVELOP_DIRECTORY)
 include $(DEVEL_DIRECTORY)/etc/makefile-engine
+
+.PHONY: hpkg
+hpkg: $(NAME)
+	@if [ -z "$(HPKG_ARCH)" ]; then \
+		echo "Unable to determine the Haiku package architecture." >&2; \
+		exit 1; \
+	fi
+	@command -v package >/dev/null 2>&1 || { \
+		echo "The Haiku package command is required to build an HPKG." >&2; \
+		exit 1; \
+	}
+	@if [ -e "$(HPKG_FILE)" ]; then \
+		echo "$(HPKG_FILE) already exists; increase HPKG_REVISION." >&2; \
+		exit 1; \
+	fi
+	rm -rf "$(HPKG_STAGING)"
+	mkdir -p "$(HPKG_STAGING)/apps"
+	mkdir -p "$(HPKG_STAGING)/data/deskbar/menu/Applications"
+	cp "$(NAME)" "$(HPKG_STAGING)/apps/$(NAME)"
+	ln -s "../../../../apps/$(NAME)" \
+		"$(HPKG_STAGING)/data/deskbar/menu/Applications/$(NAME)"
+	sed -e 's|@VERSION@|$(HPKG_VERSION)|g' \
+		-e 's|@REVISION@|$(HPKG_REVISION)|g' \
+		-e 's|@ARCHITECTURE@|$(HPKG_ARCH)|g' \
+		packaging/Repliman.PackageInfo.in > "$(HPKG_STAGING)/.PackageInfo"
+	package create -C "$(HPKG_STAGING)" "$(abspath $(HPKG_FILE))"
+	rm -rf "$(HPKG_STAGING)"

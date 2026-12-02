@@ -32,6 +32,20 @@ The resulting `Repliman` application is created in the repository root. Run the 
 
 On Haiku, validation also performs a clean application build. On other operating systems it validates the repository structure and reports that the platform-specific build was skipped.
 
+To build an installable Haiku package after compiling the application, run:
+
+```sh
+make hpkg
+```
+
+This creates `repliman-0.1-1_<architecture>.hpkg` in the repository root. The architecture is detected with `getarch -p`. For a new release or package revision, override the package values on the command line, for example:
+
+```sh
+make HPKG_VERSION=0.2 HPKG_REVISION=1 hpkg
+```
+
+The target will not overwrite an existing package with the same version and revision.
+
 ## Licence
 
 The imported source retains its original file-level notices and distribution terms. It should not be represented or redistributed as MIT-licensed unless those rights are separately established.

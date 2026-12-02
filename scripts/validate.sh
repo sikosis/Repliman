@@ -8,6 +8,7 @@ cd "$repository_root"
 required_files="
 Makefile
 README.md
+packaging/Repliman.PackageInfo.in
 resources/data.rsrc
 resources/icon.png
 resources/repliman.rsrc
