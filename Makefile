@@ -35,6 +35,7 @@ HPKG_REVISION = 2
 HPKG_ARCH = $(shell getarch -p 2>/dev/null)
 HPKG_STAGING = objects.hpkg
 HPKG_FILE = repliman-$(HPKG_VERSION)-$(HPKG_REVISION)_$(HPKG_ARCH).hpkg
+UMAMI ?= /boot/home/config/non-packaged/bin/umami
 
 DEVEL_DIRECTORY := \
 	$(shell findpaths -r "makefile_engine" B_FIND_PATH_DEVELOP_DIRECTORY)
@@ -66,6 +67,6 @@ hpkg: $(TARGET)
 		packaging/Repliman.PackageInfo.in > "$(HPKG_STAGING)/.PackageInfo"
 	package create -C "$(HPKG_STAGING)" "$(abspath $(HPKG_FILE))"
 	rm -rf "$(HPKG_STAGING)"
-	if [ -f "/boot/home/config/non-packaged/bin/umami" ]; then
-		/boot/home/config/non-packaged/bin/umami publish $(HPKG_FILE)
+	@if [ -f "$(UMAMI)" ]; then \
+		"$(UMAMI)" publish "$(HPKG_FILE)"; \
 	fi

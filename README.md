@@ -46,6 +46,8 @@ make HPKG_VERSION=0.2 HPKG_REVISION=1 hpkg
 
 The target will not overwrite an existing package with the same version and revision.
 
+After creating the package, `make hpkg` runs `umami publish` if Umami is installed at `/boot/home/config/non-packaged/bin/umami`. To use a different installation, pass `UMAMI=/path/to/umami` to Make.
+
 ## Licence
 
 The imported source retains its original file-level notices and distribution terms. It should not be represented or redistributed as MIT-licensed unless those rights are separately established.
