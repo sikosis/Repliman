@@ -24,7 +24,7 @@ Repliman must be built on Haiku with the platform development tools installed:
 make
 ```
 
-The resulting `Repliman` application is created in the repository root. Run the repository checks with:
+The resulting `Repliman` application is created in the architecture-specific `objects.*` directory. Run the repository checks with:
 
 ```sh
 ./scripts/validate.sh
@@ -32,7 +32,7 @@ The resulting `Repliman` application is created in the repository root. Run the 
 
 On Haiku, validation also performs a clean application build. On other operating systems it validates the repository structure and reports that the platform-specific build was skipped.
 
-To build an installable Haiku package after compiling the application, run:
+To compile the application and build an installable Haiku package in one step, run:
 
 ```sh
 make hpkg

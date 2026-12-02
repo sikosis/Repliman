@@ -33,6 +33,8 @@ fi
 
 if [ "$(uname -s)" = "Haiku" ] && command -v findpaths >/dev/null 2>&1; then
 	make clean
+	# Check that packaging resolves the application target before it exists.
+	make -n hpkg >/dev/null
 	make
 else
 	echo "Repository checks passed; Haiku build skipped on $(uname -s)."

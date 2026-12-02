@@ -41,7 +41,7 @@ DEVEL_DIRECTORY := \
 include $(DEVEL_DIRECTORY)/etc/makefile-engine
 
 .PHONY: hpkg
-hpkg: $(NAME)
+hpkg: $(TARGET)
 	@if [ -z "$(HPKG_ARCH)" ]; then \
 		echo "Unable to determine the Haiku package architecture." >&2; \
 		exit 1; \
@@ -57,7 +57,7 @@ hpkg: $(NAME)
 	rm -rf "$(HPKG_STAGING)"
 	mkdir -p "$(HPKG_STAGING)/apps"
 	mkdir -p "$(HPKG_STAGING)/data/deskbar/menu/Applications"
-	cp "$(NAME)" "$(HPKG_STAGING)/apps/$(NAME)"
+	cp "$(TARGET)" "$(HPKG_STAGING)/apps/$(NAME)"
 	ln -s "../../../../apps/$(NAME)" \
 		"$(HPKG_STAGING)/data/deskbar/menu/Applications/$(NAME)"
 	sed -e 's|@VERSION@|$(HPKG_VERSION)|g' \
