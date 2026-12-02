@@ -4,7 +4,7 @@ architecture @ARCHITECTURE@
 summary "Manage Haiku Desktop and Deskbar replicants"
 description "Repliman is a native Haiku utility for removing, disabling, and restoring Desktop and Deskbar replicants."
 packager "Repliman contributors"
-vendor "Repliman contributors"
+vendor "Sikosis"
 copyrights {
 	"Copyright 1999 Be Incorporated"
 	"Copyright 2026 Repliman contributors"

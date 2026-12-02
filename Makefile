@@ -31,7 +31,7 @@ APP_VERSION =
 DRIVER_PATH =
 
 HPKG_VERSION = 0.1
-HPKG_REVISION = 1
+HPKG_REVISION = 2
 HPKG_ARCH = $(shell getarch -p 2>/dev/null)
 HPKG_STAGING = objects.hpkg
 HPKG_FILE = repliman-$(HPKG_VERSION)-$(HPKG_REVISION)_$(HPKG_ARCH).hpkg

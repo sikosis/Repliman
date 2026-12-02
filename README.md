@@ -38,7 +38,7 @@ To compile the application and build an installable Haiku package in one step, r
 make hpkg
 ```
 
-This creates `repliman-0.1-1_<architecture>.hpkg` in the repository root. The architecture is detected with `getarch -p`. For a new release or package revision, override the package values on the command line, for example:
+This creates `repliman-0.1-2_<architecture>.hpkg` in the repository root with the vendor `Sikosis`. The architecture is detected with `getarch -p`. For a new release or package revision, override the package values on the command line, for example:
 
 ```sh
 make HPKG_VERSION=0.2 HPKG_REVISION=1 hpkg
